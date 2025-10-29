@@ -2,6 +2,7 @@
 #include <stdexcept>
 #include <initializer_list>
 #include <iterator>
+#include <type_traits>
 
 template<typename T>
 class Vector {
@@ -40,7 +41,7 @@ public:
         }
     }
 
-    template<typename InputIt>
+    template<typename InputIt, typename = std::enable_if_t<!std::is_integral<InputIt>::value>>
     Vector(InputIt first, InputIt last) : data_(nullptr), size_(0), capacity_(0) {
         for (InputIt it = first; it != last; ++it) {
             PushBack(*it);
@@ -121,7 +122,7 @@ public:
         }
     }
 
-    template<typename InputIt>
+    template<typename InputIt, typename = std::enable_if_t<!std::is_integral<InputIt>::value>>
     void Assign(InputIt first, InputIt last) {
         Clear();
         for (InputIt it = first; it != last; ++it) {
@@ -250,7 +251,7 @@ public:
         return Begin() + offset;
     }
 
-    template<typename InputIt>
+    template<typename InputIt, typename = std::enable_if_t<!std::is_integral<InputIt>::value>>
     iterator Insert(const_iterator pos, InputIt first, InputIt last) {
         size_type offset = pos - Begin();
         size_type count = 0;
